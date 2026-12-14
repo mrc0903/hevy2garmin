@@ -2,7 +2,7 @@ name: Sync Hevy to Garmin
 
 on:
   schedule:
-    - cron: '0 */2 * * *' # Executa a cada 2 horas
+    - cron: '37 9 * * *' # Uma vez por dia, às 09:37 UTC
   workflow_dispatch: # Botão manual
 
 jobs:
@@ -25,7 +25,7 @@ jobs:
       - name: Configure and Run Sync
         env:
           HEVY_API_KEY: ${{ secrets.HEVY_API_KEY }}
-          GARMIN_USERNAME: ${{ secrets.GARMIN_USERNAME }}
+          GARMIN_EMAIL: ${{ secrets.GARMIN_USERNAME }}
           GARMIN_PASSWORD: ${{ secrets.GARMIN_PASSWORD }}
           GARMIN_TOKEN: ${{ secrets.GARMIN_TOKEN }}
         run: |
